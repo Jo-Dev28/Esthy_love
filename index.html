@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pour Esthy_Love ❤️ | Joyeux Anniversaire</title>
+
+<!-- Open Graph / Social Media Preview -->
+<meta property="og:title" content="Pour Esthy_Love ❤️ | Joyeux Anniversaire" />
+<meta property="og:description" content="Joyeux anniversaire Esthy ! Un message spécial fait avec tout mon amour pour toi. 🎂💕" />
+<meta property="og:image" content="1.jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://yourwebsite.com/esthy-birthday.html" />
+<meta property="og:type" content="website" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Pour Esthy_Love ❤️ | Joyeux Anniversaire" />
+<meta name="twitter:description" content="Joyeux anniversaire Esthy ! Un message spécial pour toi. 💕" />
+<meta name="twitter:image" content="1.jpeg" />
+
+<!-- Fonts & Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />    
+<style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #ff6b8b;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #ff6b8b, #ff8ba0, #ff6b8b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .heart-icon {
+            font-size: 2.5rem;
+            color: #ff6b8b;
+            margin: 1rem 0;
+            animation: heartbeat 2s infinite;
+        }
+
+        .content-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(255, 107, 139, 0.15);
+            border: 2px solid rgba(255, 107, 139, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+        }
+
+        .person-name {
+            color: #ff6b8b;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(45deg, #ff6b8b, #ff8ba0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2em;
+            position: relative;
+            display: inline-block;
+        }
+
+        .person-name::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff6b8b, transparent);
+            opacity: 0.7;
+        }
+
+        .celebration-header {
+            padding: 0rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .celebration-icon {
+            font-size: 3rem;
+            color: #ff6b8b;
+            margin-bottom: 1rem;
+            animation: heartbeat 2s infinite;
+        }
+
+        .picture-frame {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0 2rem 0;
+        }
+
+        .polaroid {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            padding: 1rem 1rem 0.8rem 1rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 107, 139, 0.4);
+            max-width: 420px;
+            width: 100%;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.02) translateY(-5px);
+        }
+
+        .picture-container {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .embedded-image {
+            width: 100%;
+            height: 110%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .frame-text {
+            margin-top: 0.8rem;
+            padding: 0.5rem 0.3rem;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .frame-text .line1 {
+            font-size: 1rem;
+            color: #ffb3c1;
+            letter-spacing: 1px;
+        }
+
+        .frame-text .line2 {
+            font-size: 0.85rem;
+            color: rgba(255, 200, 210, 0.9);
+            margin-top: 0.2rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        .frame-text i {
+            color: #ff6b8b;
+            margin: 0 4px;
+        }
+
+        .welcome-message {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            padding: 0 2rem;
+        }
+
+        .emphasis {
+            font-size: 1.5rem;
+            color: #ff6b8b;
+            font-weight: bold;
+            margin: 1.5rem 0;
+            display: block;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .special-sections {
+            display: grid;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 107, 139, 0.2);
+        }
+
+        .section-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 107, 139, 0.1);
+            box-shadow: 0 20px 40px rgba(255, 107, 139, 0.15);
+            border-color: rgba(255, 107, 139, 0.4);
+        }
+
+        .section-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff6b8b, #ff4757);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        .section-content {
+            text-align: center;
+        }
+
+        .section-content h3 {
+            color: #ff6b8b;
+            margin-bottom: 1rem;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+        }
+
+        .section-content p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .love-letter-box {
+            background: rgba(255, 107, 139, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border-left: 5px solid #ff6b8b;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .letter-header i {
+            color: #ff6b8b;
+            font-size: 2rem;
+        }
+
+        .letter-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            font-style: italic;
+        }
+
+        .letter-quote {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            border-left: 3px solid #ff8ba0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0 15px 15px 0;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .interactive-heart {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .heart-btn {
+            background: linear-gradient(135deg, #ff6b8b, #ff4757);
+            border: none;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 35px rgba(255, 107, 139, 0.3);
+            animation: heartbeat 3s infinite;
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 45px rgba(255, 107, 139, 0.4);
+            animation: glow 2s infinite;
+        }
+
+        .heart-message {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            color: #ff6b8b;
+            font-weight: bold;
+            display: none;
+        }
+
+        .heart-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .navigation {
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .explore-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, #ff6b8b, #ff4757);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(255, 107, 139, 0.3);
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 107, 139, 0.4);
+        }
+
+        .page-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .page-link {
+            color: #ff6b8b;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 107, 139, 0.2);
+        }
+
+        .page-link:hover {
+            background: rgba(255, 107, 139, 0.3);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.3);
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 107, 139, 0.3);
+            font-size: 1.5rem;
+            animation: floatHeart 15s infinite linear;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(255, 107, 139, 0.3),
+                           0 0 40px rgba(255, 107, 139, 0.1); 
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(255, 107, 139, 0.6),
+                           0 0 80px rgba(255, 107, 139, 0.2); 
+            }
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .fade-in {
+            animation: fadeIn 1.5s ease-out forwards;
+        }
+
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            display: none;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff6b8b;
+            border-radius: 50%;
+            animation: confettiFall 5s infinite linear;
+        }
+
+        .confetti:nth-child(2n) { background: #ff8ba0; }
+        .confetti:nth-child(3n) { background: #ffd700; }
+        .confetti:nth-child(4n) { background: #4CAF50; }
+        .confetti:nth-child(5n) { background: #2196F3; }
+
+        .main-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 107, 139, 0.2);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.7rem;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .content-container { padding: 2rem 1.5rem; }
+            .title { font-size: 2.5rem; }
+            .celebration-icon { font-size: 2.5rem; }
+            .welcome-message { font-size: 1.1rem; padding: 0; }
+            .section-card { padding: 1.5rem; }
+            .explore-btn { padding: 1rem 2rem; font-size: 1.1rem; }
+            .page-links { flex-direction: column; align-items: center; }
+            .page-link { width: 100%; max-width: 250px; justify-content: center; }
+            .polaroid { max-width: 280px; }
+            .frame-text .line1 { font-size: 0.9rem; }
+        }
+
+        @media (max-width: 480px) {
+            .title { font-size: 2rem; }
+            .section-icon { width: 60px; height: 60px; font-size: 1.5rem; }
+            .heart-btn { width: 80px; height: 80px; font-size: 2rem; }
+            .polaroid { max-width: 550px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <div class="confetti-container" id="confettiContainer"></div>
+    
+    <div class="container">
+        <div class="main-header fade-in">
+            <!-- header left empty, content inside content-container -->
+        </div>
+        
+        <div class="content-container fade-in">
+            <!-- Celebration Header -->
+            <div class="celebration-header">
+                <div class="celebration-icon">
+                    <i class="fas fa-heart-circle-check"></i>
+                </div>
+                <h2 style="color: #ff6b8b; font-size: 2rem;">
+                    Pour l'incroyable <span class="person-name">Esther Love</span> 🎂
+                </h2>
+            </div>
+            
+            <!-- Picture Frame -->
+            <div class="picture-frame">
+                <div class="polaroid">
+                    <div class="picture-container">
+                        <img class="embedded-image" src="1.jpeg" alt="Souvenir magnifique" />
+                    </div>
+                    <div class="frame-text">
+                        <div class="line1">
+                            <i class="fas fa-heart"></i> Joyeux Anniversaire <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="line2">
+                            "chaque jour avec toi est un cadeau"
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Welcome Message (French) -->
+            <div class="welcome-message">
+                <p>Salut <span class="person-name">Estha</span>, il y a ici quelque chose fait spécialement pour toi.</p>
+                <span class="emphasis">De petits rappels de combien tu es précieux…</span>
+                <p>Laisse ces mots t’envelopper comme un doux câlin. Tu mérites de ressentir à quel point tu es extraordinaire 💖.</p>
+                <p style="margin-top: 1rem; font-size: 1.2rem; color: #ffb3c1;">
+                    <i class="fas fa-birthday-cake"></i> Joyeux anniversaire, Esthy love ! <i class="fas fa-birthday-cake"></i>
+                </p>
+            </div>
+                        
+            <!-- Navigation -->
+            <div class="navigation">
+                <div class="page-links">
+                    <a href="yes.html" class="page-link">
+                        <i class="fas fa-heart"></i> Oui, montre-moi ✨
+                    </a>
+                    <a href="no.html" class="page-link">
+                        <i class="fas fa-close"></i> Non, plus tard
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="main-footer">
+                <p>Fait avec <i class="fas fa-heart" style="color: #ff6b8b;"></i> pour quelqu'un de vraiment spécial</p>
+                <p style="margin-top: 0.5rem; font-size: 0.6rem; opacity: 0.8;">Cet espace est toujours là pour toi, quand tu en as besoin.</p>
+                <p style="margin-top: 0.3rem; font-size: 0.7rem; color: #ffb3c1;">
+                    <i class="fas fa-crown"></i> Made in love by Jonathan_Bosimwenda ! <i class="fas fa-crown"></i>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Force name to "Esther" everywhere
+            document.querySelectorAll('.person-name').forEach(el => {
+                el.textContent = 'Esther';
+            });
+
+            // Floating hearts
+            function createFloatingHearts() {
+                const container = document.getElementById('floatingHearts');
+                if (!container) return;
+                const hearts = ['❤️', '💖', '💗', '💓', '💞', '💕', '💘', '💝', '✨', '🎂', '🎉'];
+                for (let i = 0; i < 20; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    const left = Math.random() * 100;
+                    const size = 1 + Math.random() * 1.5;
+                    const duration = 15 + Math.random() * 20;
+                    const delay = Math.random() * 10;
+                    const colors = ['#ff6b8b', '#ff8ba0', '#ff4757', '#ffb3c1'];
+                    heart.style.left = `${left}%`;
+                    heart.style.fontSize = `${size}rem`;
+                    heart.style.animationDuration = `${duration}s`;
+                    heart.style.animationDelay = `${delay}s`;
+                    heart.style.opacity = `${0.1 + Math.random() * 0.2}`;
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    container.appendChild(heart);
+                    setTimeout(() => { if (heart.parentNode) heart.parentNode.removeChild(heart); }, (duration + delay) * 1000);
+                }
+            }
+            createFloatingHearts();
+            setInterval(createFloatingHearts, 30000);
+
+            // Confetti
+            function createConfetti() {
+                const container = document.getElementById('confettiContainer');
+                if (!container) return;
+                container.style.display = 'block';
+                container.innerHTML = '';
+                for (let i = 0; i < 100; i++) {
+                    const c = document.createElement('div');
+                    c.className = 'confetti';
+                    c.style.left = `${Math.random() * 100}%`;
+                    c.style.animationDuration = `${3 + Math.random() * 4}s`;
+                    c.style.animationDelay = `${Math.random() * 2}s`;
+                    c.style.width = `${5 + Math.random() * 10}px`;
+                    c.style.height = c.style.width;
+                    container.appendChild(c);
+                }
+                setTimeout(() => { container.style.display = 'none'; }, 6000);
+            }
+            createConfetti();
+            setInterval(createConfetti, 20000);
+
+            // Heart button
+            const heartButton = document.getElementById('heartButton');
+            const heartMessage = document.getElementById('heartMessage');
+            if (heartButton) {
+                heartButton.addEventListener('click', function() {
+                    if (heartMessage) heartMessage.classList.add('show');
+                    heartButton.style.animation = 'none';
+                    heartButton.style.transform = 'scale(1.2)';
+                    // mini hearts
+                    if (heartButton) {
+                        const rect = heartButton.getBoundingClientRect();
+                        const mini = ['❤️', '💖', '💗', '💓', '💞', '💕', '🎂', '🎉'];
+                        for (let i = 0; i < 10; i++) {
+                            setTimeout(() => {
+                                const el = document.createElement('div');
+                                el.innerHTML = mini[Math.floor(Math.random() * mini.length)];
+                                el.style.position = 'fixed';
+                                el.style.left = `${rect.left + rect.width / 2}px`;
+                                el.style.top = `${rect.top + rect.height / 2}px`;
+                                el.style.fontSize = '1.5rem';
+                                el.style.pointerEvents = 'none';
+                                el.style.zIndex = '1000';
+                                el.style.animation = 'float 2s ease-out forwards';
+                                el.style.color = '#ff6b8b';
+                                document.body.appendChild(el);
+                                setTimeout(() => el.remove(), 2000);
+                            }, i * 100);
+                        }
+                    }
+                    setTimeout(() => {
+                        heartButton.style.animation = 'heartbeat 3s infinite';
+                        heartButton.style.transform = 'scale(1)';
+                    }, 300);
+                    setTimeout(() => { if (heartMessage) heartMessage.classList.remove('show'); }, 3000);
+                });
+            }
+
+            // Click anywhere → mini heart
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.heart-btn') || e.target.closest('.explore-btn') || e.target.closest('.page-link')) return;
+                if (e.target.closest('.polaroid')) return;
+                const h = document.createElement('div');
+                h.innerHTML = '❤️';
+                h.style.position = 'fixed';
+                h.style.left = `${e.clientX}px`;
+                h.style.top = `${e.clientY}px`;
+                h.style.fontSize = '2rem';
+                h.style.pointerEvents = 'none';
+                h.style.zIndex = '1000';
+                h.style.animation = 'float 3s ease-in-out forwards';
+                h.style.color = '#ff6b8b';
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 3000);
+            });
+        });
+    </script>
+</body>
+</html>

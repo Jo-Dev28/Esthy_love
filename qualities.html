@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Pour Esthy Love ✨ | Une lettre du cœur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .slideshow-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slideshow-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .letter-card {
+            background: rgba(26, 26, 46, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 107, 139, 0.2);
+            transition: all 0.4s ease;
+            width: 100%;
+            max-width: 750px;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px dashed rgba(255, 107, 139, 0.3);
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #ff8ba0, #ff6b8b, #ffb3c1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .heart-icon {
+            font-size: 1.8rem;
+            color: #ff6b8b;
+            margin: 0.5rem 0;
+            animation: heartbeat 2s infinite;
+        }
+
+        .greeting {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ff8ba0;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .person-name {
+            background: linear-gradient(135deg, #ff8ba0, #ff6b8b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .letter-body {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .letter-body p {
+            margin-bottom: 1.2rem;
+        }
+
+        .quote-box {
+            background: rgba(255, 107, 139, 0.1);
+            border-left: 4px solid #ff6b8b;
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 20px 20px 0;
+            font-style: italic;
+            font-size: 1rem;
+            color: #ffb3c1;
+        }
+
+        .qualities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.8rem 0;
+        }
+
+        .quality-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 107, 139, 0.2);
+        }
+
+        .quality-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 107, 139, 0.1);
+            border-color: rgba(255, 107, 139, 0.5);
+        }
+
+        .quality-item i {
+            font-size: 1.4rem;
+            color: #ff6b8b;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .quality-item span {
+            font-size: 0.65rem;
+            font-weight: 500;
+        }
+
+        .signature {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            text-align: right;
+            border-top: 1px dashed rgba(255, 107, 139, 0.3);
+        }
+
+        .signature-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #ff8ba0;
+        }
+
+        .secret-section {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .secret-btn {
+            background: linear-gradient(135deg, #ff6b8b, #ff4757);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            color: white;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.3);
+        }
+
+        .secret-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 139, 0.4);
+        }
+
+        .secret-message {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s ease, padding 0.5s ease;
+            background: rgba(255, 107, 139, 0.1);
+            border-radius: 20px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .secret-message.open {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+
+        .secret-message p {
+            color: #ffb3c1;
+            font-size: 1.1rem;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        .secret-message .heart-emoji {
+            color: #ff6b8b;
+            font-size: 1.5rem;
+        }
+
+        .navigation {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 107, 139, 0.3);
+            padding: 0.5rem 1.1rem;
+            border-radius: 50px;
+            color: #ff8ba0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 107, 139, 0.2);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .nav-btn.primary {
+            background: linear-gradient(135deg, #ff6b8b, #ff4757);
+            color: white;
+            border: none;
+        }
+
+        .floating-flowers {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .flower-float {
+            position: absolute;
+            font-size: 1.2rem;
+            animation: floatFlower 20s infinite linear;
+            opacity: 0.2;
+        }
+
+        .birthday-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd700, #ff6b8b);
+            color: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        @keyframes floatFlower {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 0.25; }
+            85% { opacity: 0.25; }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 1rem; }
+            .letter-card { padding: 1.5rem; }
+            .title { font-size: 2.5rem; }
+            .greeting { font-size: 1.8rem; }
+            .qualities-grid { grid-template-columns: repeat(2, 1fr); }
+            .letter-body p { font-size: 0.95rem; }
+            .secret-message.open { max-height: 600px; padding: 1rem; }
+            .secret-message p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="slideshow-bg" id="slideshowBg">
+    <div class="slide" id="slide1"></div>
+    <div class="slide" id="slide2"></div>
+    <div class="slide" id="slide3"></div>
+    <div class="slide" id="slide4"></div>
+    <div class="slide" id="slide5"></div>
+    <div class="slide" id="slide6"></div>
+    <div class="slide" id="slide7"></div>
+    <div class="slide" id="slide8"></div>
+</div>
+
+<div class="floating-flowers" id="floatingFlowers"></div>
+
+<div class="container">
+    <div class="letter-card">
+        <div class="letter-header">
+            <div class="birthday-badge">🎂 JOYEUX ANNIVERSAIRE 🎂</div>
+            <h1 class="title">Une lettre pour toi ✨</h1>
+            <div class="heart-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <p class="subtitle">avec tout mon amour &amp; admiration</p>
+        </div>
+
+        <div class="greeting">
+            Ma très chère <span class="person-name">Esthy Love</span>,
+        </div>
+
+        <div class="letter-body">
+            <p>Il y a des gens qui existent simplement dans le monde — et puis il y a ceux qui le rendent plus chaud, plus lumineux et plus doux par leur simple présence. <span class="person-name">Esthy Love</span>, <strong>tu es</strong> cette âme rare.</p>
+
+            <p>En ce jour spécial, ton anniversaire, je voulais prendre un moment pour te rappeler quelque chose que tu oublies peut-être parfois : <strong>tu es vraiment incroyable</strong>. Non pas à cause de ce que tu fais, mais à cause de qui tu es — naturellement, sans effort, magnifiquement toi.</p>
+
+            <div class="quote-box">
+                <i class="fas fa-quote-left" style="color:#ff6b8b; margin-right: 8px;"></i> 
+                Esthy Love, tu rends les jours ordinaires plus lumineux. Tu écoutes, tu te soucies des autres, tu es présente. Tu es une amie vraiment rare.
+                <i class="fas fa-quote-right" style="color:#ff6b8b; margin-left: 8px;"></i>
+            </div>
+
+            <p>Ta gentillesse ne passe pas inaperçue. Ta force inspire. Ta présence est un cadeau. Et la façon dont tu illumines une pièce — sans même essayer — est quelque chose que j'espère que tu ne sous-estimes jamais.</p>
+
+            <div class="qualities-grid">
+                <div class="quality-item fade-up" style="animation-delay: 0.1s;">
+                    <i class="fas fa-sun"></i>
+                    <span>Tu es rayonnante &amp; chaleureuse</span>
+                </div>
+                <div class="quality-item fade-up" style="animation-delay: 0.2s;">
+                    <i class="fas fa-heart"></i>
+                    <span>Tu es profondément attentionnée</span>
+                </div>
+                <div class="quality-item fade-up" style="animation-delay: 0.3s;">
+                    <i class="fas fa-feather-alt"></i>
+                    <span>Tu es gracieuse &amp; gentille</span>
+                </div>
+                <div class="quality-item fade-up" style="animation-delay: 0.4s;">
+                    <i class="fas fa-gem"></i>
+                    <span>Tu es vraiment unique</span>
+                </div>
+            </div>
+
+            <p>Alors voici mon vœu pour toi : Puisses-tu toujours te voir comme les autres te voient — comme quelqu'un d'extraordinaire. Puisses-tu porter cette lettre dans ton cœur les jours où tu as besoin d'un petit rappel de ta magie.</p>
+            
+            <p style="font-size: 1.1rem; color: #ffb3c1; text-align: center; margin-top: 1.5rem;">
+                🎉 Joyeux anniversaire, ma belle Esthy Love ! Que cette nouvelle année soit remplie de bonheur, d'amour et de joie. 🎉
+            </p>
+        </div>
+
+        <div class="signature">
+            <p>Avec toute mon admiration,</p>
+            <div class="signature-name">Quelqu'un qui voit à quel point tu es incroyable 💕 Jo</div>
+        </div>
+
+        <div class="secret-section">
+            <button class="secret-btn" id="secretBtn">
+                <i class="fas fa-lock"></i> Clique pour un message secret
+            </button>
+            <div class="secret-message" id="secretMessage">
+                <p>
+                    <span class="heart-emoji">💖</span><br><br>
+                    <span class="person-name">Esthy Love</span>, je voulais te dire quelque chose que j'ai sur le cœur depuis longtemps...<br><br>
+                    Tu me manques tellement. Chaque jour, chaque instant, je pense à toi et à tout ce qu'on pourrait partager si la distance ne nous séparait pas.<br><br>
+                    Je regrette tellement que nous soyons si loin l'un de l'autre. Je regrette de ne pas pouvoir être là pour te serrer dans mes bras le jour de ton anniversaire, de ne pas pouvoir voir ton sourire en vrai, de ne pas pouvoir célébrer avec toi comme je le voudrais.<br><br>
+                    La distance est difficile, mais elle ne change rien à ce que je ressens pour toi. Tu es spéciale, <span class="person-name">Esthy Love</span>, et tu mérites tout le bonheur du monde.<br><br>
+                    J'espère qu'un jour, la distance ne sera plus qu'un mauvais souvenir. En attendant, sache que tu es dans mes pensées chaque jour. 💕<br><br>
+                    <span class="heart-emoji">🌹 Avec tout mon amour, de loin mais avec tout mon cœur 🌹</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <a href="index.html" class="nav-btn"><i class="fas fa-home"></i> Accueil</a>
+            <a href="yes.html" class="nav-btn primary"><i class="fas fa-heart"></i> Galerie</a>
+            <a href="music.html" class="nav-btn"><i class="fas fa-play"></i> Vidéo</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set name to Esthy Love
+        document.querySelectorAll('.person-name').forEach(el => {
+            el.textContent = 'Esthy Love';
+        });
+
+        const imageFiles = [
+            "1.jpeg",
+            "2.jpeg",
+            "3.jpeg",
+            "4.jpeg",
+            "5.jpeg",
+            "6.jpeg",
+            "8.jpeg",
+            "7.jpeg"
+        ];
+        
+        const slides = [];
+        for (let i = 1; i <= 8; i++) {
+            const slide = document.getElementById(`slide${i}`);
+            if (slide) slides.push(slide);
+        }
+        
+        let currentSlide = 0;
+        let slideInterval;
+        
+        function initSlideshow() {
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            for (let i = 0; i < slides.length && i < imageFiles.length; i++) {
+                slides[i].style.backgroundImage = `url('${imageFiles[i]}')`;
+                slides[i].style.backgroundSize = 'cover';
+                slides[i].style.backgroundPosition = 'center';
+                slides[i].style.backgroundRepeat = 'no-repeat';
+            }
+            
+            for (let i = imageFiles.length; i < slides.length; i++) {
+                const imgIndex = i % imageFiles.length;
+                slides[i].style.backgroundImage = `url('${imageFiles[imgIndex]}')`;
+                slides[i].style.backgroundSize = 'cover';
+                slides[i].style.backgroundPosition = 'center';
+                slides[i].style.backgroundRepeat = 'no-repeat';
+            }
+            
+            if (slides.length > 0) {
+                slides[0].classList.add('active');
+            }
+            
+            startSlideshow();
+        }
+        
+        function startSlideshow() {
+            if (slideInterval) clearInterval(slideInterval);
+            slideInterval = setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 5000);
+        }
+        
+        function setupImageFallbacks() {
+            slides.forEach((slide, idx) => {
+                const bgImage = slide.style.backgroundImage;
+                if (bgImage && bgImage !== 'none') {
+                    const img = new Image();
+                    img.onerror = function() {
+                        slide.style.backgroundImage = `linear-gradient(135deg, #1a1a2e, #16213e)`;
+                        slide.style.backgroundSize = 'cover';
+                    };
+                    const url = bgImage.replace(/url\(["']?|["']?\)/g, '');
+                    if (url) img.src = url;
+                }
+            });
+        }
+        
+        const secretBtn = document.getElementById('secretBtn');
+        const secretMessage = document.getElementById('secretMessage');
+        let isSecretOpen = false;
+
+        if (secretBtn && secretMessage) {
+            secretBtn.addEventListener('click', function() {
+                isSecretOpen = !isSecretOpen;
+                if (isSecretOpen) {
+                    secretMessage.classList.add('open');
+                    secretBtn.innerHTML = '<i class="fas fa-lock-open"></i> Message dévoilé 💌';
+                    createHeartBurst();
+                } else {
+                    secretMessage.classList.remove('open');
+                    secretBtn.innerHTML = '<i class="fas fa-lock"></i> Clique pour un message secret';
+                }
+            });
+        }
+
+        function createFloatingFlowers() {
+            const container = document.getElementById('floatingFlowers');
+            const flowers = ['🌸', '🌹', '🌼', '🌸', '🌷', '🌸', '🌺', '💐', '✨'];
+            
+            for (let i = 0; i < 30; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'flower-float';
+                flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = `${Math.random() * 100}%`;
+                flower.style.fontSize = `${0.8 + Math.random() * 1.5}rem`;
+                flower.style.animationDuration = `${15 + Math.random() * 20}s`;
+                flower.style.animationDelay = `${Math.random() * 15}s`;
+                flower.style.opacity = `${0.15 + Math.random() * 0.25}`;
+                container.appendChild(flower);
+                
+                setTimeout(() => {
+                    if (flower.parentNode) flower.remove();
+                }, 30000);
+            }
+        }
+
+        function createHeartBurst() {
+            const hearts = ['❤️', '💖', '💗', '💕', '💘', '💝', '🌹', '💐'];
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = '50%';
+                    heart.style.top = '60%';
+                    heart.style.fontSize = `${1.2 + Math.random() * 1.8}rem`;
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '9999';
+                    heart.style.transition = 'all 1.8s ease-out';
+                    heart.style.transform = `translate(${Math.random() * 300 - 150}px, ${Math.random() * -200 - 80}px) rotate(${Math.random() * 360}deg)`;
+                    heart.style.opacity = '0.9';
+                    document.body.appendChild(heart);
+                    setTimeout(() => {
+                        heart.style.opacity = '0';
+                        setTimeout(() => heart.remove(), 1800);
+                    }, 50);
+                }, i * 70);
+            }
+        }
+
+        document.body.addEventListener('click', function(e) {
+            if (e.target.closest('.secret-btn') || e.target.closest('.nav-btn')) return;
+            const heart = document.createElement('div');
+            heart.innerHTML = '💕';
+            heart.style.position = 'fixed';
+            heart.style.left = `${e.clientX}px`;
+            heart.style.top = `${e.clientY}px`;
+            heart.style.fontSize = '1.2rem';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '9999';
+            heart.style.opacity = '0.6';
+            heart.style.transition = 'transform 1s ease, opacity 1s';
+            heart.style.transform = 'translateY(-20px) scale(1.1)';
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                heart.style.opacity = '0';
+                setTimeout(() => heart.remove(), 900);
+            }, 50);
+        });
+
+        initSlideshow();
+        setTimeout(setupImageFallbacks, 500);
+        createFloatingFlowers();
+        
+        setInterval(() => {
+            if (document.getElementById('floatingFlowers').children.length < 20) {
+                createFloatingFlowers();
+            }
+        }, 25000);
+    });
+</script>
+</body>
+</html>
